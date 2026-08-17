@@ -1,7 +1,7 @@
 "use client";
 
 import { memo } from "react";
-import { LayoutGroup, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useFocusWhen } from "@/hooks/use-focus-when";
 import { useSidebar } from "@/contexts/SidebarContext";
 
@@ -11,7 +11,6 @@ import { useSidebar } from "@/contexts/SidebarContext";
 // import { useUser } from "@auth0/nextjs-auth0/client";
 import { ModelSelector } from "@/studio/_components/common/model-selector";
 import { StopIcon, LoadingIcon, SendIcon } from "@/studio/_components/common/icons";
-import { TextRotate } from "@/studio/_components/common/text-rotate";
 import Floating, { FloatingElement } from "@/studio/_components/common/parallax-floating";
 
 const HERO_CARDS = [
@@ -126,20 +125,8 @@ export function Welcome({
           >
             WebGPU Studio
           </span>
-          <span className="flex flex-row flex-wrap items-baseline justify-center gap-x-1 gap-y-1 text-center text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal">
-            <span className="text-gray-600 dark:text-gray-400">make AI</span>
-            <LayoutGroup>
-              <span className="inline-flex min-h-[1.2em] min-w-[9ch] max-w-[11ch] items-baseline justify-start overflow-hidden py-0.5">
-                <TextRotate
-                  texts={["physical", "trainable", "personal", "scalable", "powerful", "flexible"]}
-                  mainClassName="overflow-hidden text-violet-500 dark:text-violet-400 py-0.5"
-                  staggerDuration={0.03}
-                  staggerFrom="last"
-                  rotationInterval={2800}
-                  transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                />
-              </span>
-            </LayoutGroup>
+          <span className="block w-full text-center text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal text-violet-500 dark:text-violet-400">
+            OWN YOUR AI
           </span>
         </motion.h1>
         <motion.p

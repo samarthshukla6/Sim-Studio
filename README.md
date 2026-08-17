@@ -4,6 +4,7 @@
 
 **Local-first AI workspace — chat, vision, embeddings, and structured JSON, powered by WebGPU in your browser**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-web--gpu--studio.vercel.app-7c3aed?style=for-the-badge)](https://web-gpu-studio.vercel.app/)
 [![WebGPU](https://img.shields.io/badge/Inference-WebGPU-76B900?style=for-the-badge)](https://www.w3.org/TR/webgpu/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -11,6 +12,8 @@
 [![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-6-000?style=for-the-badge)](https://sdk.vercel.ai/)
 
 *Run open-source LLMs and vision models locally — no cloud API keys, no per-token billing.*
+
+**Live app:** [https://web-gpu-studio.vercel.app/](https://web-gpu-studio.vercel.app/)
 
 </div>
 
@@ -83,7 +86,7 @@ Everything runs on **open-source models** from Hugging Face. Chat and structured
 
 | Feature | Description |
 |---------|-------------|
-| **Streaming chat** | Token-by-token responses with stop/cancel, markdown rendering, and rotating hero prompts |
+| **Streaming chat** | Token-by-token responses with stop/cancel and markdown rendering |
 | **WebGPU inference** | Llama 3.2, Qwen2.5, and Gemma models run in a dedicated Web Worker via [@built-in-ai/web-llm](https://github.com/built-in-ai/web-llm) |
 | **Vision chat** | Upload images and ask questions — SmolVLM models with domain presets (documents, products, medical, safety) |
 | **Structured output** | `generateObject()` with Zod schemas — get typed JSON (title, summary, steps) from natural language |
@@ -104,7 +107,7 @@ Everything runs on **open-source models** from Hugging Face. Chat and structured
 | **App** | [Next.js 15](https://nextjs.org/) App Router | Routing, API routes, SSR shell |
 | **UI** | [React 19](https://react.dev/) + [TypeScript 5](https://www.typescriptlang.org/) | Components, hooks, type safety |
 | **Styling** | [Tailwind CSS 3](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/) | Layout, sliders, selects, tooltips |
-| **Animation** | [Motion](https://motion.dev/) | Welcome hero, text rotate, parallax cards |
+| **Animation** | [Motion](https://motion.dev/) | Welcome hero and parallax cards |
 | **State** | [Zustand 5](https://zustand.docs.pmnd.rs/) | Sidebar context, theme |
 
 ### AI & inference
@@ -275,6 +278,8 @@ webgpu-studio/
 
 ## Getting Started
 
+**Try it live:** [https://web-gpu-studio.vercel.app/](https://web-gpu-studio.vercel.app/)
+
 ### Prerequisites
 
 - **Node.js** 20+
@@ -349,6 +354,6 @@ AUTH0_CLIENT_SECRET='your-client-secret'
 
 **Built for the local-first AI community**
 
-[Report an Issue](https://github.com/samarthshukla6/WebGPU-Studio/issues) · [Robo Physics Simulator](https://github.com/samarthshukla6/Robo-Physics-Simulator) · [WebGPU Spec](https://www.w3.org/TR/webgpu/)
+[Live Demo](https://web-gpu-studio.vercel.app/) · [Report an Issue](https://github.com/samarthshukla6/WebGPU-Studio/issues) · [Robo Physics Simulator](https://github.com/samarthshukla6/Robo-Physics-Simulator) · [WebGPU Spec](https://www.w3.org/TR/webgpu/)
 
 </div>
