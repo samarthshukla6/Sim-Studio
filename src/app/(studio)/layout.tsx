@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Sidebar } from "@/studio/_components/sidebar/sidebar";
 import { StudioMainArea } from "@/studio/_components/studio-main-area";
 import { useTheme } from "@/contexts/ThemeContext";
+import { bootWebLLMRuntime } from "@/lib/ai/webllm-session";
 
 // AUTH DISABLED: inactivity auto-logout and the login/onboarding notifications are
 // switched off. Components remain in the codebase.
@@ -22,6 +23,10 @@ export default function StudioLayout({
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const expandSidebar = useCallback(() => setSidebarExpanded(true), []);
   const isLhsNavOpen = sidebarExpanded || mobileSidebarOpen;
+
+  useEffect(() => {
+    bootWebLLMRuntime();
+  }, []);
 
   return (
     <SidebarProvider expandSidebar={expandSidebar} isLhsNavOpen={isLhsNavOpen}>

@@ -15,10 +15,20 @@ function StudioMainAreaInner({
   const router = useRouter();
 
   useEffect(() => {
-    const routes = ["/", "/vision", "/structured", "/embeddings", "/finetune"];
-    for (const href of routes) {
-      if (href !== pathname) void router.prefetch(href);
-    }
+    const routes = ["/vision", "/structured", "/embeddings", "/finetune"];
+    const idle =
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback
+        : (cb: IdleRequestCallback) => window.setTimeout(cb, 1500);
+    const id = idle(() => {
+      for (const href of routes) {
+        if (href !== pathname) void router.prefetch(href);
+      }
+    });
+    return () => {
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(id as number);
+      else clearTimeout(id as number);
+    };
   }, [pathname, router]);
 
   const mainOffset = sidebarExpanded ? "md:ml-[288px]" : "md:ml-[88px]";

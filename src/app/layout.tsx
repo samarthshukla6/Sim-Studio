@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -36,7 +37,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {/* <Auth0Provider user={user}> */}
         <ThemeProvider>
-          {children}
+          <Suspense fallback={null}>{children}</Suspense>
         </ThemeProvider>
         {/* </Auth0Provider> */}
       </body>

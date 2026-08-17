@@ -6,8 +6,6 @@ import { useState } from "react";
 import { generateObject } from "ai";
 import { z } from "zod";
 import {
-  evictWebLLMModel,
-  getWebLLMModel,
   prepareWebLLMSession,
 } from "@/lib/ai/webllm-session";
 import { ModelPreset, buildDomainSystemPrompt } from "@/lib/ai/models";
@@ -64,23 +62,16 @@ export function useStructured({
     setCopySuccess(false);
 
     try {
-      const model = getWebLLMModel(selectedPreset.modelId);
-
-      const availability = await model.availability();
-      if (availability !== "available") {
-        setModelLoading(true);
-        setModelProgress(1);
-        try {
-          await prepareWebLLMSession(model, (progress) => {
-            const pct = Math.round(progress.progress * 100);
-            setModelProgress(Math.max(1, Math.min(100, pct)));
-          });
-        } catch (error) {
-          evictWebLLMModel(selectedPreset.modelId);
-          throw error;
-        } finally {
-          setModelLoading(false);
-        }
+      setModelLoading(true);
+      setModelProgress(1);
+      let model;
+      try {
+        model = await prepareWebLLMSession(selectedPreset.modelId, (progress) => {
+          const pct = Math.round(progress.progress * 100);
+          setModelProgress(Math.max(1, Math.min(100, pct)));
+        });
+      } finally {
+        setModelLoading(false);
       }
 
       const baseSystemPrompt = effectiveSystemPrompt?.trim()?.length

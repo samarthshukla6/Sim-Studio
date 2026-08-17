@@ -25,7 +25,7 @@ export default function HomePage() {
   }, [chat.messages.length]);
 
   const showHero = chat.messages.length === 0 && !chat.pending;
-  const showChat = chat.messages.length > 0;
+  const showChat = chat.messages.length > 0 || chat.pending;
 
   const handleResetChat = () => {
     chat.resetChat();

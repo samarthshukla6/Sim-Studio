@@ -5,12 +5,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { streamText } from "ai";
 import { transformersJS } from "@built-in-ai/transformers-js";
-import {
-  evictWebLLMModel,
-  getWebLLMModel,
-  prepareWebLLMSession,
-} from "@/lib/ai/webllm-session";
-import { getTransformersJSWorker } from "@/lib/ai/transformers-session";
+import { isWebLLMReady, prepareWebLLMSession } from "@/lib/ai/webllm-session";
+import { ensureTransformersJSWorker } from "@/lib/ai/transformers-session";
 import { ChatMessage } from "@/studio/_components/features/chat/types";
 import { ModelPreset } from "@/lib/ai/models";
 
@@ -84,28 +80,22 @@ export function useChat({
     if (!webLLMSupported) {
       throw new Error("WebGPU/WebLLM not supported in this browser");
     }
-    const model = getWebLLMModel(selectedPreset.modelId);
 
-    const availability = await model.availability();
-    if (availability !== "available") {
-      // Flag the download up front: fetching the weights can take minutes on a cold
-      // cache, and without this the UI sat on a generic "processing" spinner that
-      // looked like nothing was happening.
+    const needsLoad = !isWebLLMReady(selectedPreset.modelId);
+    if (needsLoad) {
       setModelLoading(true);
       setModelProgress(1);
-      setWebLLMStatus("Downloading model…");
-      try {
-        await prepareWebLLMSession(model, (progress) => {
-          const pct = Math.round(progress.progress * 100);
-          setModelProgress(Math.max(1, Math.min(100, pct)));
-          setWebLLMStatus(progress.text || "Downloading model…");
-        });
-      } catch (error) {
-        evictWebLLMModel(selectedPreset.modelId);
-        throw error;
-      } finally {
-        setModelLoading(false);
-      }
+      setWebLLMStatus("Loading model…");
+    }
+    let model;
+    try {
+      model = await prepareWebLLMSession(selectedPreset.modelId, (progress) => {
+        const pct = Math.round(progress.progress * 100);
+        setModelProgress(Math.max(1, Math.min(100, pct)));
+        setWebLLMStatus(progress.text || "Loading model…");
+      });
+    } finally {
+      if (needsLoad) setModelLoading(false);
     }
 
     setWebLLMStatus("Generating…");
@@ -150,14 +140,12 @@ export function useChat({
         throw new Error("WebGPU is not available in this browser. Please use a browser that supports WebGPU (Chrome 113+, Edge 113+, or Safari 18.1+).");
       }
 
-      if (!transformersJSWorkerRef.current) {
-        transformersJSWorkerRef.current = getTransformersJSWorker();
-      }
+      transformersJSWorkerRef.current = await ensureTransformersJSWorker();
 
       model = transformersJS(selectedPreset.modelId, {
         isVisionModel: true,
         device: "webgpu",
-        worker: transformersJSWorkerRef.current ?? undefined,
+        worker: transformersJSWorkerRef.current,
       });
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

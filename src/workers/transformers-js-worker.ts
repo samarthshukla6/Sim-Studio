@@ -6,4 +6,4 @@ self.onmessage = (msg: MessageEvent) => {
   handler.onmessage(msg);
 };
 
-
+self.postMessage({ kind: "ready" });

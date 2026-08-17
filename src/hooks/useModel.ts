@@ -6,8 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { doesBrowserSupportWebLLM } from "@built-in-ai/web-llm";
 import { doesBrowserSupportTransformersJS } from "@built-in-ai/transformers-js";
 import { MODEL_PRESETS, ModelPreset, buildDomainSystemPrompt } from "@/lib/ai/models";
-import { getWebLLMWorker } from "@/lib/ai/webllm-session";
-import { getTransformersJSWorker } from "@/lib/ai/transformers-session";
+import { bootWebLLMRuntime, getWebLLMWorker } from "@/lib/ai/webllm-session";
+import { bootTransformersRuntime, getTransformersJSWorker } from "@/lib/ai/transformers-session";
 
 export function useModel(activeSection: string) {
   const [modelId, setModelId] = useState<string>(
@@ -56,24 +56,27 @@ export function useModel(activeSection: string) {
     previousSectionRef.current = activeSection;
   }, [activeSection, modelId]);
 
-  // The workers are shared singletons that deliberately survive unmounts. Tearing them
-  // down here terminated the worker mid-download under Strict Mode and Fast Refresh,
-  // leaving the first model load hung with no error.
+  // Boot the worker on hydrate so webpack compiles it before the first message.
+  // If the selected preset is a WebLLM model, start downloading weights in the
+  // background — the chat path joins this same in-flight promise.
   useEffect(() => {
     const supported = doesBrowserSupportWebLLM();
     setWebLLMSupported(supported);
-    if (supported) {
+    if (!supported) return;
+    const preset = MODEL_PRESETS.find((p) => p.id === modelId);
+    if (preset?.kind === "webllm") {
       webLLMWorkerRef.current = getWebLLMWorker();
+      bootWebLLMRuntime(preset.modelId);
     }
-  }, [webLLMWorkerRef]);
+  }, [modelId]);
 
   useEffect(() => {
     const supported = doesBrowserSupportTransformersJS();
     setTransformersJSSupported(supported);
-    if (supported) {
-      transformersJSWorkerRef.current = getTransformersJSWorker();
-    }
-  }, [transformersJSWorkerRef]);
+    if (!supported || activeSection !== "vision") return;
+    transformersJSWorkerRef.current = getTransformersJSWorker();
+    bootTransformersRuntime();
+  }, [activeSection]);
 
   const selectedPreset: ModelPreset = useMemo(
     () => MODEL_PRESETS.find((p) => p.id === modelId) ?? MODEL_PRESETS[0],
