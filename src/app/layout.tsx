@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sim Studio - Physical AI Playground",
-  description: "Sim Studio: your sleek local-first AI copilot for chat, planning, and media.",
+  title: "WebGPU Studio - Local-First AI Playground",
+  description: "WebGPU Studio: your sleek local-first AI copilot for chat, vision, embeddings, and structured output.",
 };
 
 export default function RootLayout({

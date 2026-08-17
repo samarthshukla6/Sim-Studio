@@ -112,7 +112,7 @@ export function Welcome({
           <svg className="h-3.5 w-3.5 text-amber-200 dark:text-violet-200 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
-          <span className="text-xs font-medium tracking-wide text-white">Introducing Sim Studio</span>
+          <span className="text-xs font-medium tracking-wide text-white">Introducing WebGPU Studio</span>
         </div>
         <motion.h1
           className="font-[family-name:var(--font-aspekta)] w-full text-center font-bold tracking-[-2px] mb-4 leading-[1.2] flex flex-col items-center justify-center gap-3 py-4 px-2 sm:px-4 md:px-6"
@@ -124,7 +124,7 @@ export function Welcome({
             style={GRADIENT_STYLE("--welcome-title-gradient")}
             className="block font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[56px] whitespace-nowrap"
           >
-            Sim Studio
+            WebGPU Studio
           </span>
           <span className="flex flex-row flex-wrap items-baseline justify-center gap-x-1 gap-y-1 text-center text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal">
             <span className="text-gray-600 dark:text-gray-400">make AI</span>
@@ -149,7 +149,7 @@ export function Welcome({
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...FADE_IN.transition, delay: 0.5 }}
         >
-          Your physical AI playground and training platform
+          Your local-first AI playground — chat, vision, and embeddings powered by WebGPU
         </motion.p>
         <motion.div
           className="flex flex-wrap items-center justify-center gap-3 mt-5"

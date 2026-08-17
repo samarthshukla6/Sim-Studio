@@ -13,11 +13,10 @@ import { ThemeToggle } from "@/studio/_components/common/theme-toggle";
 // import { useProfile } from "@/hooks/useProfile";
 // import { removeSigningUpFlag } from "@/lib/utils/storage";
 // import { ProfileModal } from "@/studio/_components/profile/profile-modal";
-import { SimIcon, ChatIcon, VisionIcon, StructuredIcon, EmbeddingsIcon } from "@/studio/_components/common/icons";
+import { ChatIcon, VisionIcon, StructuredIcon, EmbeddingsIcon } from "@/studio/_components/common/icons";
 
 const APP_SECTIONS = [
-  { id: "sim", label: "Sim", path: "/", Icon: SimIcon },
-  { id: "chat", label: "Chat (text)", path: "/chat", Icon: ChatIcon },
+  { id: "chat", label: "Chat (text)", path: "/", Icon: ChatIcon },
   { id: "vision", label: "Vision", path: "/vision", Icon: VisionIcon },
   { id: "structured", label: "Structured JSON", path: "/structured", Icon: StructuredIcon },
   { id: "embeddings", label: "Embeddings", path: "/embeddings", Icon: EmbeddingsIcon },
@@ -50,7 +49,7 @@ const btn = "w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 d
 export function Sidebar({ theme, onThemeChange, expanded: controlledExpanded, onExpandedChange, mobileOpen, onMobileOpenChange }: SidebarProps) {
   const pathname = usePathname();
   const activeSection =
-    pathname === "/" ? "sim" : pathname === "/chat" ? "chat" : pathname.slice(1).split("/")[0] || "sim";
+    pathname === "/" ? "chat" : pathname === "/chat" ? "chat" : pathname.slice(1).split("/")[0] || "chat";
   const [internalExpanded, setInternalExpanded] = useState(false);
 
   // AUTH DISABLED: account state no longer read.
@@ -91,7 +90,7 @@ export function Sidebar({ theme, onThemeChange, expanded: controlledExpanded, on
       {expanded ? (
         <>
           <Link href="/" prefetch={true} className="flex-1 flex justify-center min-w-0" onClick={() => setExpanded(false)}>
-            <Image src={theme === "light" ? "/header_logo_light.png" : "/header_logo.png"} alt="Sim Studio" width={120} height={28} className="h-7 w-auto object-contain" />
+            <Image src={theme === "light" ? "/header_logo_light.png" : "/header_logo.png"} alt="WebGPU Studio" width={120} height={28} className="h-7 w-auto object-contain" />
           </Link>
           <button type="button" onClick={() => setExpanded(false)} className={`flex-shrink-0 ${btn}`} aria-label="Collapse">&lt;&lt;</button>
         </>

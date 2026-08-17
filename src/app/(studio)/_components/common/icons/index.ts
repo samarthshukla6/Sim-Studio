@@ -4,7 +4,6 @@ export { LoadingIcon } from './loading-icon';
 export { PlusIcon } from './plus-icon';
 export { CloseIcon } from './close-icon';
 export { ChatIcon } from './chat-icon';
-export { SimIcon } from './sim-icon';
 export { VisionIcon } from './vision-icon';
 export { StructuredIcon } from './structured-icon';
 export { EmbeddingsIcon } from './embeddings-icon';
